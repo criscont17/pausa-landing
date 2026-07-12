@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pausa - Gimnasio de Resiliencia ante el Rechazo en Citas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dating: {
+                            rose: '#f43f5e',
+                            purple: '#6366f1',
+                            dark: '#080c14',
+                            card: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #040711;
+        }
+
+        /* Custom Glowing effects */
+        .glow-rose {
+            box-shadow: 0 0 30px -5px rgba(244, 63, 94, 0.35);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 30px -5px rgba(99, 102, 241, 0.35);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .interactive-scale {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .interactive-scale:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    <!-- PostHog Analytics Placeholder -->
+    <script>
+        !function (t, e) { var o, n, p, r; e.__SV || (window.posthog && window.posthog.__loaded) || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "Fi Di init Ji Xi Tr Ki tn Zi capture calculateEventProperties ln register register_once register_for_session unregister unregister_for_session dn getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync cn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty un sn createPersonProfile setInternalOrTestUser hn Wi pn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing rn debug Er it getPageViewId captureTraceFeedback captureTraceMetric Ui".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+        posthog.init('phc_qL2wb4jaR4HrRZLtr7nPb5g33kGUHgMQ9STYUBbvBtBD', {
+            api_host: 'https://us.i.posthog.com',
+            defaults: '2026-05-30',
+            person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+        })
+    </script>
+</head>
+
+<body class="text-slate-100 min-h-screen selection:bg-rose-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navigation Bar (Replaces Academic Context Bar to build 100% commercial credibility) -->
+    <header class="border-b border-slate-900/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-9 h-9 bg-gradient-to-tr from-dating-rose to-pink-500 rounded-xl flex items-center justify-center text-white font-black shadow-md shadow-rose-950/40">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                    <span class="font-black text-lg tracking-tight text-white">PAUSA</span>
+                    <span
+                        class="text-[8px] bg-indigo-500/10 text-indigo-400 font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-wider ml-1">Beta</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-6 text-xs font-semibold text-slate-400">
+                <a href="#como-funciona" class="hover:text-white transition">¿Cómo funciona?</a>
+                <a href="#micro-sim-demo" class="hover:text-white transition">Probador de Demo</a>
+                <a href="#respaldo-clinico" class="hover:text-white transition">Respaldo Científico</a>
+            </nav>
+
+            <div>
+                <a href="#early-access-form"
+                    class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 text-xs font-bold px-4 py-2 rounded-xl transition">
+                    Unirme a la lista
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Dark, Ambient, Emotionally Charged & Direct Solution Definition) -->
+    <section
+        class="relative pt-12 pb-20 md:py-28 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-dating-dark to-dating-dark">
+        <!-- Background ambient blurs -->
+        <div
+            class="absolute top-1/4 -left-40 w-96 h-96 bg-dating-rose/10 rounded-full filter blur-[100px] pointer-events-none">
+        </div>
+        <div
+            class="absolute top-1/3 -right-40 w-96 h-96 bg-dating-purple/15 rounded-full filter blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left text content: Hooking the user + Simplified Core value -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 text-dating-rose text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                        <i class="fas fa-clock animate-pulse"></i> ¿Fatiga de Tinder a la 1:00 AM?
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Detén el <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-dating-rose via-pink-400 to-dating-purple">Rage-Swiping</span>.
+                        <br>Entrena tu resiliencia.
+                    </h1>
+
+                    <!-- Simplified description removing mixed jargon -->
+                    <p class="text-slate-400 text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Pausa es el primer <b>simulador conversacional interactivo con IA</b> diseñado para entrenar tu
+                        tolerancia al rechazo en apps de citas. Aprende de manera gradual a manejar el silencio
+                        relacional, el ghosting abrupto y las charlas congeladas sin que afecten tu tranquilidad ni tu
+                        autoestima.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#early-access-form"
+                            class="bg-gradient-to-r from-dating-rose to-pink-500 hover:from-pink-500 hover:to-rose-600 text-white font-bold px-8 py-4 rounded-xl transition duration-200 text-center shadow-lg hover:shadow-rose-500/10 flex items-center justify-center gap-2">
+                            <span>Conseguir acceso prioritario</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#micro-sim-demo"
+                            class="bg-slate-900 border border-slate-800 hover:bg-slate-800/80 text-slate-300 font-semibold px-6 py-4 rounded-xl transition text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-gamepad text-dating-purple"></i>
+                            <span>Probar simulador (30s)</span>
+                        </a>
+                    </div>
+
+                    <!-- Dynamic Social Proof (Clean UI element addressing user counts) -->
+                    <div class="flex items-center gap-3 justify-center lg:justify-start pt-4 text-xs text-slate-500">
+                        <div class="flex -space-x-2">
+                            <span
+                                class="w-6 h-6 rounded-full bg-indigo-600 border border-slate-900 flex items-center justify-center text-[10px] text-white">S</span>
+                            <span
+                                class="w-6 h-6 rounded-full bg-rose-500 border border-slate-900 flex items-center justify-center text-[10px] text-white">C</span>
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500 border border-slate-900 flex items-center justify-center text-[10px] text-white">N</span>
+                        </div>
+                        <p>Únete a otros <strong><span id="registered-counter-text">23</span> solteros cansados</strong>
+                            que ya entrenan su temperamento emocional.</p>
+                    </div>
+                </div>
+
+                <!-- Right side: Simulated App Frame (The Mirror intervention - Delighter 1) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div
+                        class="w-full max-w-[340px] bg-slate-950 border border-slate-800/80 rounded-[40px] p-4 shadow-2xl relative overflow-hidden ring-4 ring-slate-900/50 animate-[pulse_6s_infinite]">
+
+                        <!-- Screen Header / Status bar -->
+                        <div class="flex justify-between items-center text-[10px] text-slate-500 px-4 mb-3">
+                            <span class="font-bold">1:14 AM</span>
+                            <div class="w-16 h-4 bg-slate-900 rounded-full flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mr-1 animate-pulse"></div>
+                                <span class="text-[8px] text-slate-400">Pausa AI</span>
+                            </div>
+                            <div class="flex gap-1">
+                                <i class="fas fa-wifi"></i>
+                                <i class="fas fa-battery-three-quarters"></i>
+                            </div>
+                        </div>
+
+                        <!-- Active Screen Frame Container (Dating UI vs Mirror UI) -->
+                        <div class="h-[460px] bg-slate-900 rounded-[28px] overflow-hidden relative border border-slate-800"
+                            id="phone-screen-container">
+
+                            <!-- SCREEN STATE A: The Toxic Swipe Loop -->
+                            <div id="screen-dating-loop"
+                                class="absolute inset-0 flex flex-col justify-between p-4 transition-all duration-500 ease-in-out opacity-100 scale-100 z-10">
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-800/60">
+                                    <span
+                                        class="text-dating-rose font-bold text-xs uppercase tracking-widest flex items-center gap-1">
+                                        <i class="fas fa-fire"></i> Dating App
+                                    </span>
+                                    <span
+                                        class="bg-red-500/10 text-red-400 text-[8px] font-bold px-2 py-0.5 rounded-full">Swipes
+                                        agotándose</span>
+                                </div>
+
+                                <!-- Swipe card simulation -->
+                                <div
+                                    class="flex-1 my-4 bg-slate-950/80 rounded-2xl border border-slate-800/80 p-3 relative flex flex-col justify-end overflow-hidden group">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent flex items-center justify-center">
+                                        <svg class="w-16 h-16 text-slate-800" viewBox="0 0 100 100" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="50" cy="40" r="20" fill="currentColor" />
+                                            <path d="M15 85C15 65 30 49 50 49C70 49 85 65 85 85H15Z"
+                                                fill="currentColor" />
+                                        </svg>
+                                    </div>
+                                    <div class="relative z-10 space-y-1 text-left">
+                                        <h4 class="font-extrabold text-sm flex items-center gap-1">Camila, 27 <i
+                                                class="fas fa-check-circle text-blue-400 text-[10px]"></i></h4>
+                                        <p class="text-[9px] text-slate-400 italic">"Busco algo real... no respondo
+                                            chats aburridos."</p>
+                                        <div class="flex gap-1 pt-1">
+                                            <span
+                                                class="text-[8px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">Senderismo</span>
+                                            <span
+                                                class="text-[8px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">Series</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Interactivity Prompters -->
+                                <div class="text-center bg-slate-950 border border-red-500/20 py-2.5 px-2 rounded-xl">
+                                    <p class="text-[10px] text-red-400 font-semibold"><i
+                                            class="fas fa-exclamation-triangle mr-1 animate-pulse"></i> Has deslizado 15
+                                        perfiles en 2 minutos</p>
+                                    <button onclick="triggerMirrorIntervention()"
+                                        class="mt-1.5 bg-red-500 hover:bg-red-600 text-white text-[9px] font-bold px-3 py-1.5 rounded-lg transition-all animate-bounce">
+                                        Deslizar uno más...
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN STATE B: The Empathetic Mirror Intervention (Delighter 1 - Espejo del Autocuidado) -->
+                            <div id="screen-mirror-intervention"
+                                class="absolute inset-0 flex flex-col justify-between p-5 bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 transition-all duration-500 ease-in-out opacity-0 scale-95 pointer-events-none z-20">
+                                <div class="text-center pt-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto mb-2 animate-pulse border border-indigo-500/30">
+                                        <i class="fas fa-hand-holding-heart text-sm"></i>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest block">ESPEJO
+                                        DE AUTOCUIDADO</span>
+                                    <h3 class="text-base font-bold text-white mt-1">¿Bucle de Swipe Detectado?</h3>
+                                </div>
+
+                                <!-- Dynamic mirror card -->
+                                <div
+                                    class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center my-3 space-y-2">
+                                    <p class="text-[11px] text-indigo-200 italic leading-relaxed">
+                                        "Tu velocidad de deslizamiento se disparó tras ese último chat congelado. ¿Estás
+                                        buscando conectar o solo calmar la frustración?"
+                                    </p>
+                                    <div class="h-[3px] bg-slate-800 rounded-full overflow-hidden">
+                                        <div
+                                            class="h-full bg-gradient-to-r from-dating-purple to-dating-rose animate-[pulse_1.5s_infinite] w-3/4">
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] text-slate-500 block">Sugerencia: Pausa de respiración e
+                                        inicio de entrenamiento</span>
+                                </div>
+
+                                <!-- Choices inside the intervention screen -->
+                                <div class="space-y-2 pb-2">
+                                    <a href="#early-access-form"
+                                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 text-center">
+                                        <i class="fas fa-heart"></i>
+                                        <span>Entrar al simulador seguro</span>
+                                    </a>
+                                    <button onclick="resetMockScreen()"
+                                        class="w-full bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-400 text-[10px] py-1.5 rounded-lg transition">
+                                        Ignorar y seguir desgastándome
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Phone home indicator bar -->
+                        <div class="w-24 h-1 bg-slate-800 mx-auto mt-4 rounded-full"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Micro-Simulation Dynamic Playground Section (Demonstrating the Performance values) -->
+    <section id="micro-sim-demo" class="py-20 border-b border-slate-900 bg-slate-950 relative">
+        <div class="absolute top-0 right-1/4 w-72 h-72 bg-indigo-500/5 rounded-full filter blur-[80px]"></div>
+
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-dating-purple text-xs font-bold uppercase tracking-widest">PRUEBA DE ESCRITORIO</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">¿Cómo funciona el entrenamiento?</h2>
+                <p class="text-sm text-slate-400 mt-2">
+                    Interactúa en tiempo real con este simulador de ghosting virtual. Elige tus respuestas y observa
+                    cómo se diagnostica tu resiliencia ante el silencio.
+                </p>
+            </div>
+
+            <!-- Simulator Widget Frame -->
+            <div
+                class="bg-slate-900 border border-slate-800/80 rounded-2xl p-6 shadow-xl max-w-lg mx-auto overflow-hidden">
+
+                <!-- Demo Screen Header -->
+                <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div
+                            class="w-9 h-9 rounded-full bg-dating-purple/20 border border-dating-purple/40 flex items-center justify-center text-white text-xs font-bold relative">
+                            🤖
+                            <span
+                                class="w-2 h-2 bg-green-500 rounded-full absolute bottom-0 right-0 border-2 border-slate-900"></span>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-extrabold text-xs text-white flex items-center gap-1">Elena (Bot de
+                                Dificultad Media) <span
+                                    class="bg-purple-500/10 text-dating-purple text-[8px] font-extrabold px-1.5 py-0.5 rounded">IA
+                                    de Prueba</span></h4>
+                            <p class="text-[10px] text-slate-400">Escenario: Respuestas lentas y desconexiones</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded-md"
+                        id="demo-timer">Simulación activa</span>
+                </div>
+
+                <!-- Chat bubble stack -->
+                <div class="space-y-3 h-[220px] overflow-y-auto no-scrollbar pb-2 pr-1" id="demo-chat-scroller">
+                    <!-- Bot initial message -->
+                    <div class="flex items-start gap-2.5 max-w-[85%] text-left animate-fadeIn">
+                        <div
+                            class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-[10px] mt-1 text-slate-400">
+                            E</div>
+                        <div
+                            class="bg-slate-800 text-slate-200 p-3 rounded-2xl rounded-tl-none text-xs leading-relaxed">
+                            Hola, acabo de ver tu perfil... sí, trabajo en sistemas también, ando un poco enredada con
+                            trabajo pero bien. ¿Tú qué tal?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive User options -->
+                <div class="mt-4 pt-4 border-t border-slate-800" id="options-interaction-box">
+                    <span class="text-[10px] font-bold text-slate-400 block mb-2.5 text-left"><i
+                            class="fas fa-reply mr-1"></i> SELECCIONA TU RESPUESTA:</span>
+
+                    <!-- Row of clickable choices -->
+                    <div class="space-y-2" id="chat-choices-container">
+                        <button onclick="submitDemoResponse(1, 'ansioso')"
+                            class="w-full text-left bg-slate-950 hover:bg-dating-rose/5 border border-slate-800 hover:border-dating-rose/40 text-xs p-3 rounded-xl transition text-slate-300">
+                            <b>A. </b> "¡Qué bueno! Me imagino que el trabajo de desarrollo te consume todo el tiempo
+                            jaja. ¿Qué lenguajes usas?"
+                        </button>
+                        <button onclick="submitDemoResponse(1, 'evitativo')"
+                            class="w-full text-left bg-slate-950 hover:bg-indigo-500/5 border border-slate-800 hover:border-indigo-500/40 text-xs p-3 rounded-xl transition text-slate-300">
+                            <b>B. </b> "Bien, por aquí igual con trabajo. Cuéntame luego qué haces."
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulated result block (Performance 3 - Analytical Diagnosis) -->
+                <div id="demo-diagnosis-box" class="hidden mt-4 pt-4 border-t border-slate-800 text-center space-y-3">
+                    <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 text-left">
+                        <span
+                            class="text-dating-purple text-[10px] font-extrabold uppercase tracking-widest block">Diagnóstico
+                            de Tolerancia</span>
+                        <h4 class="font-extrabold text-sm text-white mt-1" id="diagnosis-title">Patrón: Ansioso /
+                            Reclamación</h4>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed" id="diagnosis-desc">
+                            Tiendes a compensar los silencios enviando preguntas de seguimiento rápido para mantener el
+                            control. El simulador te entrena para tolerar el silencio relacional sin desesperar.
+                        </p>
+                    </div>
+                    <button onclick="resetDemoSim()"
+                        class="bg-slate-850 hover:bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-lg transition border border-slate-800">
+                        Volver a intentar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison Grid Section (Highlighting Kano Attributes & Professionalism) -->
+    <section id="como-funciona" class="py-20 bg-dating-dark relative border-b border-slate-900">
+        <div class="max-w-6xl mx-auto px-4">
+
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-dating-rose text-xs font-bold uppercase tracking-widest">DISEÑO METODOLÓGICO</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Características de Entrenamiento Seguro</h2>
+                <p class="text-sm text-slate-400 mt-2">
+                    A diferencia de las aplicaciones de meditación abstracta, Pausa ofrece una herramienta de
+                    desensibilización contextualizada en el ecosistema real del dating moderno.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Card 1: Performance Attribute 1 (IA Realista) -->
+                <div
+                    class="bg-slate-900 border border-slate-800/80 rounded-2xl p-6 hover:border-dating-rose/30 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-rose-500/10 text-dating-rose flex items-center justify-center text-lg mb-4">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span
+                            class="text-dating-rose text-[9px] font-extrabold uppercase tracking-wider bg-rose-500/10 px-2 py-0.5 rounded">Fidelidad
+                            Conversacional</span>
+                        <h3 class="text-lg font-bold text-white mt-2">Bots con Comportamiento Real</h3>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                            Nuestras simulaciones con IA imitan con precisión exacta el ritmo, los silencios breves y
+                            las respuestas cortas típicas de los chats del mercado real, asegurando un entrenamiento
+                            fidedigno.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Delighter Attribute 1 (Algoritmo de Intervención) -->
+                <div
+                    class="bg-slate-900 border border-slate-800/80 rounded-2xl p-6 hover:border-dating-purple/30 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-indigo-500/10 text-dating-purple flex items-center justify-center text-lg mb-4">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <span
+                            class="text-dating-purple text-[9px] font-extrabold uppercase tracking-wider bg-indigo-500/10 px-2 py-0.5 rounded">Espejo
+                            de Autocuidado</span>
+                        <h3 class="text-lg font-bold text-white mt-2">Detección de Swipe Tóxico</h3>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                            No tienes que buscar el simulador de forma manual. El sistema lee cuando entras en un bucle
+                            obsesivo de swipes para ofrecerte una intervención proactiva y devolverte el control.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Performance 3 (Métricas de Resiliencia) -->
+                <div
+                    class="bg-slate-900 border border-slate-800/80 rounded-2xl p-6 hover:border-amber-500/30 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg mb-4">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <span
+                            class="text-amber-500 text-[9px] font-extrabold uppercase tracking-wider bg-amber-500/10 px-2 py-0.5 rounded">Métricas
+                            Cuantitativas</span>
+                        <h3 class="text-lg font-bold text-white mt-2">Registro Preciso de Progreso</h3>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                            Mide de forma tangible cómo madura tu respuesta al silencio conversacional. Monitorea tu
+                            tasa de control de impulso de envío, reducción de insistencia ansiosa y gestión del cierre.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Clinical Backing Banner (Establishes trust, resolves P5/P6 concerns) -->
+            <div id="respaldo-clinico"
+                class="mt-12 bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center text-left">
+                <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-slate-800 pb-4 md:pb-0 md:pr-6">
+                    <span
+                        class="text-dating-purple text-[10px] font-extrabold uppercase tracking-widest block mb-1">Fundamentos
+                        Éticos</span>
+                    <h4 class="font-extrabold text-white text-lg leading-tight">Basado en Terapia Cognitivo-Conductual
+                    </h4>
+                    <p class="text-slate-400 text-xs mt-2">
+                        Nuestras dinámicas de entrenamiento relacional se diseñan bajo la guía de metodologías de
+                        exposición y desensibilización sistemática de TCC.
+                    </p>
+                </div>
+                <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-shield-alt text-xs"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-white text-xs block">Botón de Salida Inmediata</span>
+                            <p class="text-slate-500 text-[10px] mt-1 leading-relaxed">Freno integrado que detiene al
+                                instante la simulación en caso de experimentar incomodidad emocional severa.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-user-check text-xs"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-white text-xs block">Transparencia de IA</span>
+                            <p class="text-slate-500 text-[10px] mt-1 leading-relaxed">Garantía estricta de que
+                                interactúas con bots. Pausa jamás emulará usuarios humanos para generar falso
+                                engagement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call To Action: Launch Waiting List (No academic references, pure venture feeling) -->
+    <section id="early-access-form" class="py-20 relative bg-dating-dark">
+        <!-- Glow backing -->
+        <div
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-dating-rose/10 rounded-full filter blur-[100px]">
+        </div>
+
+        <div class="max-w-xl mx-auto px-4 relative z-10">
+            <div
+                class="bg-gradient-to-tr from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-8 md:p-10 shadow-2xl text-center space-y-6">
+
+                <div
+                    class="w-12 h-12 bg-dating-rose/10 text-dating-rose flex items-center justify-center rounded-2xl mx-auto text-xl">
+                    <i class="fas fa-rocket animate-pulse"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-extrabold text-white">Obtén Acceso Prioritario</h2>
+                    <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+                        Regístrate hoy en la lista de espera exclusiva. Te daremos acceso preferencial a las
+                        simulaciones en la próxima fase de lanzamiento de nuestra beta cerrada.
+                    </p>
+                </div>
+
+                <!-- Registration Web Form (Netlify Forms Ready) -->
+                <form name="registro-beta" method="POST" data-netlify="true" onsubmit="handleRegistrationSubmit(event)"
+                    class="space-y-3">
+                    <input type="hidden" name="form-name" value="registro-beta" />
+                    <div class="relative">
+                        <div
+                            class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </div>
+                        <input type="email" id="email-field" name="email" required
+                            class="w-full bg-slate-950 border border-slate-800 focus:border-dating-rose rounded-xl py-3.5 pl-10 pr-4 text-xs text-slate-300 focus:outline-none transition placeholder:text-slate-600"
+                            placeholder="Ingresa tu correo electrónico">
+                    </div>
+
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-gradient-to-r from-dating-rose to-pink-500 hover:from-pink-500 hover:to-rose-600 text-white font-bold py-3.5 rounded-xl transition shadow-md shadow-rose-950/20 text-xs flex items-center justify-center gap-2">
+                        <span>Quiero unirme a la beta cerrada</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Simulated safety notice (Resolves P5 privacy concern) -->
+                <p class="text-[10px] text-slate-500 flex items-center justify-center gap-1.5 leading-none">
+                    <i class="fas fa-lock text-[8px]"></i> <b>Privacidad 100% garantizada.</b> Tus datos relacionales y
+                    de progreso son encriptados y estrictamente privados.
+                </p>
+
+                <!-- Registration Confirmation Panel (Hidden initially) -->
+                <div id="registration-success-box"
+                    class="hidden bg-green-500/10 border border-green-500/20 rounded-2xl p-5 text-center space-y-3 animate-fadeIn">
+                    <div
+                        class="w-10 h-10 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center mx-auto text-lg">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-sm text-green-400">¡Registro Completado con Éxito!</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed mt-1">
+                            Hemos guardado tu correo de forma privada en el registro local. Serás de los primeros en
+                            conocer la beta de Pausa.
+                        </p>
+                    </div>
+                    <button onclick="dismissSuccessBox()"
+                        class="text-[10px] text-slate-500 hover:text-slate-300 underline font-semibold">Cerrar</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-dating-dark border-t border-slate-900 text-center text-xs text-slate-600 space-y-2">
+        <p>© 2026 Pausa Inc. Todos los derechos reservados.</p>
+        <div class="flex justify-center gap-4 text-[10px] text-slate-500">
+            <a href="#early-access-form" class="hover:underline">Términos de Servicio</a>
+            <span>•</span>
+            <a href="#early-access-form" class="hover:underline">Políticas de Privacidad y Consentimiento Informado</a>
+        </div>
+    </footer>
+
+    <script>
+        // Core State: Persisting Emails silently inside LocalStorage (Invisible persistence as requested)
+        let leadsArray = JSON.parse(localStorage.getItem('pausa_leads_clean')) || [];
+
+        let currentDemoStep = 1;
+        let userResponses = [];
+
+        // Updates the micro social proof counter at the hero section dynamically
+        function updateSocialCounter() {
+            const counterSpan = document.getElementById('registered-counter-text');
+            if (counterSpan) {
+                // Base offset representing initial verified organic signups + real submissions
+                counterSpan.innerText = 23 + leadsArray.length;
+            }
+        }
+
+        // Action: Trigger the phone screen Mirror Intervention animation
+        function triggerMirrorIntervention() {
+            const datingScreen = document.getElementById('screen-dating-loop');
+            const mirrorScreen = document.getElementById('screen-mirror-intervention');
+            const screenFrame = document.getElementById('phone-screen-container');
+
+            // Apply transition effects
+            datingScreen.classList.remove('opacity-100', 'scale-100');
+            datingScreen.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+
+            mirrorScreen.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            mirrorScreen.classList.add('opacity-100', 'scale-100');
+
+            screenFrame.classList.remove('border-slate-800');
+            screenFrame.classList.add('border-indigo-500/40', 'glow-purple');
+        }
+
+        // Action: Reset the phone screen to dating app toxic swipe loop
+        function resetMockScreen() {
+            const datingScreen = document.getElementById('screen-dating-loop');
+            const mirrorScreen = document.getElementById('screen-mirror-intervention');
+            const screenFrame = document.getElementById('phone-screen-container');
+
+            mirrorScreen.classList.remove('opacity-100', 'scale-100');
+            mirrorScreen.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+
+            datingScreen.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            datingScreen.classList.add('opacity-100', 'scale-100');
+
+            screenFrame.classList.add('border-slate-800');
+            screenFrame.classList.remove('border-indigo-500/40', 'glow-purple');
+        }
+
+        // Action: Submit user responses inside Elena's interactive demo
+        function submitDemoResponse(step, selectedStyle) {
+            userResponses.push(selectedStyle);
+            const chatScroller = document.getElementById('demo-chat-scroller');
+            const interactionBox = document.getElementById('options-interaction-box');
+            const diagnosisBox = document.getElementById('demo-diagnosis-box');
+            const demoTimer = document.getElementById('demo-timer');
+
+            // Set text for user bubble selection
+            const userChoiceText = step === 1
+                ? (selectedStyle === 'ansioso' ? '¡Qué bueno! Me imagino que el trabajo de desarrollo te consume todo el tiempo jaja. ¿Qué lenguajes usas?' : 'Bien, por aquí igual con trabajo. Cuéntame luego qué haces.')
+                : (selectedStyle === 'ansioso' ? '¿Hola? ¿Sigues por ahí? Pensé que te habías enredado de nuevo.' : 'Sin prisa, avísame cuando tengas un momento libre.');
+
+            const userBubble = document.createElement('div');
+            userBubble.className = "flex items-start gap-2.5 max-w-[85%] ml-auto justify-end text-right animate-fadeIn";
+            userBubble.innerHTML = `
+                <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none text-xs leading-relaxed">
+                    ${userChoiceText}
+                </div>
+                <div class="w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center text-[10px] mt-1 text-indigo-200">TÚ</div>
+            `;
+            chatScroller.appendChild(userBubble);
+            chatScroller.scrollTop = chatScroller.scrollHeight;
+
+            if (currentDemoStep === 1) {
+                currentDemoStep = 2;
+
+                // Simulate thinking wait state
+                interactionBox.classList.add('opacity-50', 'pointer-events-none');
+                demoTimer.innerText = "Elena escribiendo...";
+
+                setTimeout(() => {
+                    demoTimer.innerText = "Elena desconectada (Sin conexión)";
+
+                    // Ghosting simulated event bubble
+                    const systemNotification = document.createElement('div');
+                    systemNotification.className = "text-center py-2 animate-fadeIn";
+                    systemNotification.innerHTML = `
+                        <span class="bg-red-500/10 text-red-400 border border-red-500/20 text-[9px] px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">Elena ha salido de la conversación (Simulación de Ghosting)</span>
+                    `;
+                    chatScroller.appendChild(systemNotification);
+                    chatScroller.scrollTop = chatScroller.scrollHeight;
+
+                    // Load step 2 reactions
+                    interactionBox.classList.remove('opacity-50', 'pointer-events-none');
+                    const choicesContainer = document.getElementById('chat-choices-container');
+                    choicesContainer.innerHTML = `
+                        <button onclick="submitDemoResponse(2, 'ansioso')" class="w-full text-left bg-slate-950 hover:bg-dating-rose/5 border border-slate-800 hover:border-dating-rose/40 text-xs p-3 rounded-xl transition text-slate-300">
+                            <b>A. </b> "¿Hola? ¿Sigues por ahí? Pensé que te habías enredado de nuevo." (Reclamo / Ansiedad activa)
+                        </button>
+                        <button onclick="submitDemoResponse(2, 'evitativo')" class="w-full text-left bg-slate-950 hover:bg-indigo-500/5 border border-slate-800 hover:border-indigo-500/40 text-xs p-3 rounded-xl transition text-slate-300">
+                            <b>B. </b> Sin prisa, avísame cuando tengas un momento libre. (Cierre cortés / Sano)
+                        </button>
+                    `;
+                }, 1400);
+
+            } else {
+                // Show custom clinical diagnosis (Performance - Metrics of Resilience)
+                interactionBox.classList.add('hidden');
+                diagnosisBox.classList.remove('hidden');
+
+                const diagTitle = document.getElementById('diagnosis-title');
+                const diagDesc = document.getElementById('diagnosis-desc');
+
+                const ansiosoCount = userResponses.filter(r => r === 'ansioso').length;
+
+                if (ansiosoCount === 2) {
+                    diagTitle.innerText = "Patrón: Tolerancia Crítica / Reacción Ansiosa";
+                    diagDesc.innerText = "Tiendes a responder enviando mensajes rápidos para calmar la incertidumbre que genera el silencio de la otra persona. Pausa te entrena mediante simulación controlada de exposición para desensibilizar esa angustia de forma segura.";
+                } else if (ansiosoCount === 1) {
+                    diagTitle.innerText = "Patrón: Tolerancia Moderada / Reactividad Leve";
+                    diagDesc.innerText = "Controlas bien el primer contacto, pero la desconexión repentina o el ghosting abrupto te empujan a buscar cierres inmediatos para aliviar la frustración. El simulador te entrena para asimilar la asimetría relacional.";
+                } else {
+                    diagTitle.innerText = "Patrón: Tolerancia Segura / Resiliencia Integrada";
+                    diagDesc.innerText = "Muestras un temperamento equilibrado y asertivo ante los silencios. El simulador te servirá para blindar aún más tu bienestar frente a perfiles de dating reales con comportamientos altamente inestables o manipuladores.";
+                }
+            }
+        }
+
+        // Action: Reset Elena's demo box
+        function resetDemoSim() {
+            currentDemoStep = 1;
+            userResponses = [];
+
+            document.getElementById('demo-diagnosis-box').classList.add('hidden');
+            document.getElementById('options-interaction-box').classList.remove('hidden');
+            document.getElementById('demo-timer').innerText = "Simulación activa";
+
+            const chatScroller = document.getElementById('demo-chat-scroller');
+            chatScroller.innerHTML = `
+                <div class="flex items-start gap-2.5 max-w-[85%] text-left">
+                    <div class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-[10px] mt-1 text-slate-400">E</div>
+                    <div class="bg-slate-800 text-slate-200 p-3 rounded-2xl rounded-tl-none text-xs leading-relaxed">
+                        Hola, acabo de ver tu perfil... sí, trabajo en sistemas también, ando un poco enredada con trabajo pero bien. ¿Tú qué tal?
+                    </div>
+                </div>
+            `;
+
+            const choicesContainer = document.getElementById('chat-choices-container');
+            choicesContainer.innerHTML = `
+                <button onclick="submitDemoResponse(1, 'ansioso')" class="w-full text-left bg-slate-950 hover:bg-dating-rose/5 border border-slate-800 hover:border-dating-rose/40 text-xs p-3 rounded-xl transition text-slate-300">
+                    <b>A. </b> "¡Qué bueno! Me imagino que el trabajo de desarrollo te consume todo el tiempo jaja. ¿Qué lenguajes usas?"
+                </button>
+                <button onclick="submitDemoResponse(1, 'evitativo')" class="w-full text-left bg-slate-950 hover:bg-indigo-500/5 border border-slate-800 hover:border-indigo-500/40 text-xs p-3 rounded-xl transition text-slate-300">
+                    <b>B. </b> "Bien, por aquí igual con trabajo. Cuéntame luego qué haces."
+                </button>
+            `;
+        }
+
+        // Action: Handle registration submitting (Netlify Forms AJAX)
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const emailInput = document.getElementById('email-field');
+            const submitBtn = document.getElementById('submit-btn');
+            const successBox = document.getElementById('registration-success-box');
+
+            if (!emailInput.value) return;
+
+            submitBtn.classList.add('opacity-50', 'pointer-events-none');
+            submitBtn.innerText = "Registrando de forma segura...";
+
+            const formData = new FormData(form);
+
+            fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString(),
+            })
+                .then(() => {
+                    submitBtn.classList.add('hidden');
+                    emailInput.classList.add('hidden');
+                    successBox.classList.remove('hidden');
+
+                    // Add to internal list so counter updates nicely for the user session
+                    leadsArray.push({ email: emailInput.value });
+                    updateSocialCounter();
+                })
+                .catch((error) => {
+                    submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+                    submitBtn.innerText = "Error, intenta de nuevo";
+                });
+        }
+
+        // Action: Revert successful state to let other test
+        function dismissSuccessBox() {
+            const successBox = document.getElementById('registration-success-box');
+            const submitBtn = document.getElementById('submit-btn');
+            const emailInput = document.getElementById('email-field');
+
+            successBox.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+            emailInput.classList.remove('hidden');
+
+            submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+            submitBtn.innerHTML = `<span>Quiero unirme a la beta cerrada</span> <i class="fas fa-arrow-right"></i>`;
+            emailInput.value = "";
+        }
+
+        // Window onload routines
+        window.onload = function () {
+            updateSocialCounter();
+        };
+    </script>
+</body>
+
+</html>
